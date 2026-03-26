@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Trivelox Brand Palette ───────────────────────────────── */
+    /* Primary: deep navy — professional, industrial, trustworthy  */
+    --primary: 221 68% 22%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary: slate gray                                       */
+    --secondary: 215 20% 93%;
+    --secondary-foreground: 222 47% 16%;
+
+    /* Accent: amber — CTA highlights, important actions           */
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 11%;
+
+    /* Destructive: red                                            */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* ── Surface Colors ──────────────────────────────────────── */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --muted: 215 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* ── Borders & Inputs ─────────────────────────────────────── */
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 221 68% 22%;
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    --radius: 0.5rem;
+
+    /* Sidebar width for dashboard shell */
+    --sidebar-width: 240px;
+    --sidebar-width-collapsed: 64px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Focus visible — keyboard navigation accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Smooth scrolling */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer utilities {
+  /* Page content container */
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Standard section spacing */
+  .section-padding {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  /* Muted section background */
+  .surface-muted {
+    @apply bg-muted/50 rounded-lg border border-border;
+  }
+
+  /* Text truncation helper */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
